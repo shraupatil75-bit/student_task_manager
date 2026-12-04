@@ -1,0 +1,74 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<h2>students</h2>
+
+<table
+    id="student_table"
+    class="table table-bordered table-striped mt-4">
+
+    <thead class="table-dark">
+
+        <tr>
+             <th>ID</th>
+             <th>First Name</th>
+             <th>Last Name</th>
+             <th>Gender</th>
+             <th>Mobile</th>
+             <th>Email</th>
+             <th>Course</th>
+             <Th>Action</Th>
+
+        </tr>
+    </thead>
+
+<tbody>
+
+        {% for student in students %}
+       </tr>
+           <td>{{ student.student_id }}</td>
+           <td>{{ student.first_name }}</td>
+           <td>{{ student.last_name }}</td>
+           <td>{{ student.gender }}</td>
+           <td>{{ student.mobile_mobile }}</td>
+           <td>{{ student.email }}</td>
+           <td>{{ student.course_name }}</td>
+           <td>
+                <!--edit button-->
+                <a
+                    href="/edit_student/{{ student.student_id}}"
+                    class="btn btn-warning btn-sm"
+                >
+                    edit
+                </a>
+                <!--delete button-->
+                <a
+                    href="/delete_student/{{ student.student_id }}"
+                    class="btn btn-danger btn-sm"
+                    onclick="return confirm('Are you sure?')"
+                >
+                    delete
+                </a>
+        
+           </td>
+        </tr>
+
+        {% endfor %}
+
+
+    </tbody>
+</table>
+
+
+{% endblock %}
+
+
+
+
+{% block scripts %}
+
+<script>
+          $(document).ready(function(){$('#student_tasks_table').DatabaseTable()});
+
+</script>
+{% endblock %}
